@@ -1,0 +1,72 @@
+{
+  "rows": [
+    {
+      "id": "C01",
+      "prediction": "supported",
+      "reason": "The attributed payment statement and cited values agree. Payment itself is unverified.",
+      "expected": "supported",
+      "correct": true
+    },
+    {
+      "id": "C02",
+      "prediction": "unsupported",
+      "reason": "A party's statement cannot establish a court finding",
+      "expected": "unsupported",
+      "correct": true
+    },
+    {
+      "id": "C03",
+      "prediction": "supported",
+      "reason": "The attributed payment statement and cited values agree. Payment itself is unverified.",
+      "expected": "supported",
+      "correct": true
+    },
+    {
+      "id": "C04",
+      "prediction": "unsupported",
+      "reason": "The cited version does not support the stated payment date",
+      "expected": "unsupported",
+      "correct": true
+    },
+    {
+      "id": "C05",
+      "prediction": "unsupported",
+      "reason": "The source explicitly leaves this information missing",
+      "expected": "unsupported",
+      "correct": true
+    },
+    {
+      "id": "C06",
+      "prediction": "supported",
+      "reason": "The attributed payment statement and cited values agree. Payment itself is unverified.",
+      "expected": "supported",
+      "correct": true
+    },
+    {
+      "id": "C07",
+      "prediction": "unsupported",
+      "reason": "Source excluded by matter policy",
+      "expected": "unsupported",
+      "correct": true
+    },
+    {
+      "id": "C08",
+      "prediction": "unsupported",
+      "reason": "The cited party contests the claim",
+      "expected": "unsupported",
+      "correct": true
+    },
+    {
+      "id": "C09",
+      "prediction": "unsupported",
+      "reason": "Public law cannot establish this private payment",
+      "expected": "unsupported",
+      "correct": true
+    }
+  ],
+  "counts": {
+    "supported": 3,
+    "unsupported": 6
+  },
+  "accuracy": 1.0
+}

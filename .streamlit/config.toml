@@ -1,0 +1,14 @@
+[server]
+address = "127.0.0.1"
+headless = true
+maxUploadSize = 16
+fileWatcherType = "none"
+[browser]
+gatherUsageStats = false
+[theme]
+base="light"
+primaryColor="#126558"
+textColor="#192e30"
+backgroundColor="#fbfaf6"
+secondaryBackgroundColor="#eeeee6"
+font="sans serif"

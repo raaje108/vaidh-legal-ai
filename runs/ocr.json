@@ -1,0 +1,19 @@
+{
+  "scans": {
+    "controlled-ocr-en@v1": {
+      "edits": 0,
+      "characters": 318,
+      "CER": 0.0
+    },
+    "controlled-ocr-hi@v1": {
+      "edits": 1,
+      "characters": 307,
+      "CER": 0.003257328990228013
+    }
+  },
+  "hashes": [
+    "99f550c80981edcd063bc82d2a4fcb434e3257a435ed76bdda7ca1115752b74e",
+    "99f550c80981edcd063bc82d2a4fcb434e3257a435ed76bdda7ca1115752b74e"
+  ],
+  "identical": true
+}

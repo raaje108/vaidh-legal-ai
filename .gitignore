@@ -1,0 +1,26 @@
+.local/
+.venv/
+__pycache__/
+*.py[cod]
+.env*
+*.pem
+*.key
+.streamlit/secrets.toml
+assets/
+Applied_AI_Student_Pack/
+*.zip
+*.mp4
+output/*
+!output/pdf/
+!output/long.cjs
+!output/encode_long.py
+!output/Rehearse.html
+!output/Vaidh_Cues.srt
+!output/edit/
+output/edit/*
+!output/edit/finish.py
+!output/long/
+output/long/*
+!output/long/words.txt
+!output/long/template.html
+/keshav bhardwaj_iitk.pdf

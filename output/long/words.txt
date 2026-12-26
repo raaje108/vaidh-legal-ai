@@ -1,0 +1,35 @@
+Hello everyone, I’m [your name]. This is Vaidh, my project for the Applied AI Developer internship at Exploration Lab, IIT Kanpur. Imagine a lawyer reviewing a payment dispute. One company says it received only part of the money. The other says it paid in full. How can the lawyer check both accounts, research the legal issue and follow up on missing evidence? I’ll walk through that case using the supplied sample documents. The app runs locally using Python and Streamlit.
+Some PDFs have readable text. Scans can be just pictures of a page. I used PDFium to extract text and Tesseract to read scans. Look at the word NOT in the English invoice. Losing that one word would reverse the claim.
+Here’s the Hindi scan. I checked the extracted text against the supplied references. English had zero character errors out of 318. Hindi had one punctuation error out of 307.
+The Linked details tab turns recognised amounts into clickable references.
+Opening one shows the exact wording and original page so a reviewer can check the extraction.
+Back in Client A, Aster reports receiving only eighty thousand rupees. Horizon says it paid all four lakh eighty thousand. The comparison flags both disagreements. Notice that the petition’s receipt date is missing. I kept it empty because the date in the other party’s reply belongs to a different account.
+Opening Horizon’s amount takes us to the supporting sentence. The reference stores the document version, page and character positions. That tells us exactly what Horizon said. To confirm that the payment actually happened, a lawyer would still need independent evidence such as a bank statement.
+What happens when someone corrects a document? I’ll save this citation to the original reply dated 28 March.
+The corrected reply now gives 30 March. The amount stays the same. The petition’s date is still missing.
+The saved reference still opens the original 28 March sentence. The warning tells us a newer version exists. That keeps earlier reports traceable.
+Here, C03 and C04 test the same statement about 28 March. Version one supports it. Version two gives a different date, so the checker marks it unsupported. These are rules for the supplied claim types.
+The petition also raises a research question. Can a disputed no-dues certificate prevent further payment claims or arbitration? The app derives this question from the petition.
+The library contains 241 judgments and three statutory extracts. I split a million words into 7,807 overlapping passages so the lawyer can find specific evidence.
+The answer quotes the record. Opening the reference lets us check the wording in its original context.
+For a second example, Q01 asks about contractual penalties. Sparse search uses BM25 to reward distinctive matching words.
+Dense search uses MiniLM to represent meaning with 384 numbers per passage. It can find related wording even when exact terms differ.
+The two methods use different score scales. Hybrid combines their ranks using reciprocal rank fusion. Here, a passage ranked first by keywords and second by meaning won overall.
+I also explored whether following citations between judgments could help. The graph covers ten public records and twelve relationships. Here we can see the paths the search examined.
+This passage shows where Saw Pipes mentions Fateh Chand. It proves there is a reference. We still need to check whether that passage answers the question.
+Across three questions, enabling links reduced Recall at five from 0.83 to 0.50. On Q01, boosting a related passage pushed the expected passage from fourth to ninth. Even the right judgment can contain the wrong paragraph. That’s why I left graph search optional.
+I trained a logistic regression model to reorder up to twenty Hybrid results. The dataset has sixty examples across twelve questions. I kept related cases together when splitting the data and checked for overlap with public evaluation material.
+Row eleven is a hard negative. It looks relevant because it gives interest rates from the same dispute. But those are the earlier tribunal rates. The question asks for the Supreme Court’s final direction. Row fifteen gives the answer, nine percent.
+Adding semantic similarity raised public Recall at five from 0.70 to 0.75. The first relevant result also appeared earlier on average, with reciprocal rank improving from about 0.47 to 0.57.
+Here’s the selected reranker on Q02. Both models tied on validation, so I chose the simpler lexical model before seeing the public scores. Changing the choice afterwards would use the test questions for tuning.
+For the meeting transcript, I fine-tuned BERT Tiny using 3,893 labelled pieces of text. It looks at nearby words and predicts one of twelve roles, such as a fact, a recommendation or a decision. Each prediction links to the transcript.
+The draft minutes show Meera will collect bank records by 10 April. The certificate request is different. Nobody agreed to take it and no deadline was set. The app leaves both fields open.
+Meera suggests sending a demand letter. Later, Nisha says nobody is authorised to send it. The model identifies the proposal and decision. A separate rule links the later statement to the earlier suggestion so it doesn’t become an invented task.
+Across 337 evaluation examples, Macro F1 rose from 0.052 to 0.753. This measure gives each role equal weight. The model still mistook a historical date for a deadline, so the minutes remain a draft for human review.
+Now watch the invoice number, ending in zero seventeen. Client A’s corrected reply says four lakh eighty thousand rupees on 30 March. What happens when another client uses that very same number?
+For Malabar Trading, the answer changes to one lakh sixty thousand rupees on 7 April. The lookup checks document ownership within the selected matter. Switching clients clears saved references and previous private results. A production deployment would also need authenticated users and permissions.
+What happens if the model that handles meaning-based search becomes unavailable? I’ll simulate that failure.
+The app displays a warning and diagnostic information. It can still search by keyword, but it skips the answer section because the full search pipeline is unavailable.
+The user can still inspect ranked passages and open the sources. This preserves a useful part of the workflow while making the limitation visible.
+Finally, I found that every search was repeating the same calculation on all the stored document vectors. I normalised them once when the library loaded. I tested ten questions three times in each setup after warm-up. Median search time fell from 17.78 to 7.88 milliseconds. That’s about a 56 percent reduction. Recall stayed at 0.65 and the top twenty results remained in exactly the same order. This measures retrieval time alone.
+The key idea behind Vaidh is that a lawyer can check the evidence behind each result. I’d next improve how the graph ranks citations and how the meeting model handles dates. Thank you for watching.

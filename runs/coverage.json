@@ -1,0 +1,13 @@
+{
+  "sparse": {
+    "records": 244,
+    "words": 1000000,
+    "passages": 7807
+  },
+  "dense": {
+    "records": 244,
+    "words": 1000000,
+    "passages": 7807
+  },
+  "build_s": 590.2193427000311
+}
