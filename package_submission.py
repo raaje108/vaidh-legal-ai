@@ -2,7 +2,7 @@
 from zipfile import ZipFile,ZIP_DEFLATED
 from core import ROOT,OUT
 
-FILES="""README.md start.cmd requirements.txt requirements-lock.txt .streamlit/config.toml
+FILES="""README.md project-cover.svg review-preview.png start.cmd requirements.txt requirements-lock.txt .streamlit/config.toml
 app.py core.py documents.py encoder.py evaluate.py fetch.py assets.lock.json indexer.py
 meeting.py ranking.py research.py review.py annotations.py pairs.jsonl replay.py
 report.py test_vaidh.py package_submission.py""".split()

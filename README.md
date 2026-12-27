@@ -1,6 +1,14 @@
-# Vaidh | Source-linked legal research and evidence review
+![Vaidh · Legal research and evidence review](project-cover.svg)
 
-Local Streamlit application for the Exploration Lab assignment. The saved runs, both logistic configurations, a trained meeting classifier and precomputed passage matrix are included. All inference is local. The application makes no legal-status or payment-verification claim.
+# Vaidh · Legal research and evidence review
+
+Two companies disagree about the same invoice. Vaidh lets a reviewer open each source sentence, compare corrected documents and search related judgments locally.
+
+[Technical report](https://github.com/raaje108/vaidh-legal-ai/blob/main/output/pdf/Technical_Report.pdf) · [Search evaluation](runs/search.json) · [Meeting model](meeting.py) · [Setup](#start-a-fresh-copy)
+
+![Comparing the two synthetic accounts in Vaidh](review-preview.png)
+
+**Retrieval benchmark** · Precomputing vector normalisation reduced median search latency from 17.78 to 7.88 ms on 30 timed CPU searches per configuration. The top 20 rankings stayed identical.
 
 ## Start a fresh copy
 
@@ -86,3 +94,7 @@ Local academic prototype for synthetic evidence. Do not expose it on the network
 The student pack remains the original publishers' material. This project reuses [MiniLM](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2), [Google BERT Tiny](https://huggingface.co/google/bert_uncased_L-2_H-128_A-2) and [Tesseract language data](https://github.com/tesseract-ocr/tessdata_fast) with the libraries in requirements.txt. The pinned weights are downloaded separately. The code uses PyTorch, a WordPiece tokenizer and safetensors, with explicit attention projection mapping. No remote model scripts execute.
 
 AI disclosure: OpenAI Codex generated substantial implementation code, proposed and checked relevance examples against the supplied text, ran training and evaluation, tested the app, and assisted with the report and captioned browser demo. The candidate must independently review the labels, assumptions, results and implementation and disclose assistance accurately. Handwritten responses and the submission declaration are personal steps.
+
+---
+
+[More projects by Keshav Bhardwaj](https://raaje108.github.io/raaje108/)
